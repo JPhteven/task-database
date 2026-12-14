@@ -1,0 +1,10 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: task_db
+      POSTGRES_USER: task_user
+      POSTGRES_PASSWORD: task_password
+
+    ports:
+      - "5432"
