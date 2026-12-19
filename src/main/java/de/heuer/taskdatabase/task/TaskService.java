@@ -46,7 +46,9 @@ public class TaskService {
         Task task = new Task(project, createTaskIdentifier(project), description);
 
         task.setTitel(title);
-        task.setPrioritaet(priority);
+        if (priority != null){
+            task.setPrioritaet(priority);
+        }
 
         return taskRepository.save(task);
     }

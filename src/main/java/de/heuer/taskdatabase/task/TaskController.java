@@ -45,7 +45,7 @@ public class TaskController {
 
 
     @PostMapping
-    public ResponseEntity<TaskResponseDTO> createTask(@PathVariable String projekt, @RequestBody TaskCreateDTO body){
+    public ResponseEntity<TaskResponseDTO> createTask(@PathVariable String projekt, @Valid @RequestBody TaskCreateDTO body){
         Task newTask = taskService.createNewTask(projekt, body.titel(), body.beschreibung(), body.prioritaet());
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{kennung}").buildAndExpand(newTask.getKennung()).toUri();
